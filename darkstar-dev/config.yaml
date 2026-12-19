@@ -3,7 +3,7 @@
 
 name: "[DEV] Darkstar Energy Manager"
 description: "DEVELOPMENT VERSION - Tracking dev branch (amd64 only). AI-powered home battery optimization."
-version: "dev-20261030.1319"
+version: "dev-20261219.1017"
 slug: "darkstar-dev"
 url: "https://github.com/ergetie/darkstar"
 
