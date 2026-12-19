@@ -514,6 +514,17 @@ async def get_initial_state(
                 key = f"ev_plug_{charger_id}"
                 per_device_reads.append((key, lambda e=plug_sensor: get_ha_bool(e)))
 
+            # Commanded on/off state, so a replan mid-session knows the car is
+            # already charging (see KeplerConfig.ev_start_penalty_sek).
+            current_entity = ev.get("current_entity", "")
+            switch_entity = ev.get("switch_entity", "")
+            key = f"ev_charging_{charger_id}"
+            if str(ev.get("type", "binary")).lower() == "current":
+                if current_entity:
+                    per_device_reads.append((key, lambda e=current_entity: get_ha_sensor_float(e)))
+            elif switch_entity:
+                per_device_reads.append((key, lambda e=switch_entity: get_ha_bool(e)))
+
         per_device_results: dict[str, Any] = {}
         if per_device_reads:
             per_device_results = await gather_sensor_reads(
@@ -561,6 +572,8 @@ async def get_initial_state(
                     "id": charger_id,
                     "soc_percent": soc_percent,
                     "plugged_in": plugged_in,
+                    "charging_now": float(per_device_results.get(f"ev_charging_{charger_id}") or 0)
+                    > 0,
                 }
             )
 

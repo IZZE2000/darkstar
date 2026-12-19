@@ -1194,6 +1194,7 @@ class PlannerPipeline:
                         "id": charger_id,
                         "soc_percent": ha_state.get("soc_percent"),
                         "plugged_in": plugged_in,
+                        "charging_now": bool(ha_state.get("charging_now", False)),
                         "deadline": deadline,
                         "required_kwh": required_kwh,
                         "keep_on_after_target": keep_on_after_target,

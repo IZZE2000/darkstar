@@ -310,6 +310,9 @@ kepler:
   # target SoC by ready_by. Default 50 SEK/kWh is high enough to treat the goal
   # as near-mandatory without making an unreachable target infeasible.
   ev_shortfall_penalty_sek_per_kwh: 50.0
+  # Cost per EV charging start (SEK). Keeps charging in longer blocks instead of
+  # stopping and starting for small price differences. 0 = disabled.
+  ev_start_penalty_sek: 0.0
 
 # =============================================================================
 # Home Assistant Integration

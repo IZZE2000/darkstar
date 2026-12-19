@@ -47,6 +47,9 @@ class EVChargerInput:
     # "current" chargers are eligible for excess-PV surplus charging — surplus
     # is inherently fractional and a binary charger can't modulate to match it.
     control_type: str = "binary"
+    # True when the charger is already commanded on at planning time, so that
+    # carrying on in the first slot isn't priced as a new charging start.
+    charging_now: bool = False
 
 
 @dataclass
@@ -84,6 +87,7 @@ class KeplerConfig:
     target_soc_penalty_sek: float = 0.0  # Set by pipeline (Safety Floor penalty)
     curtailment_penalty_sek: float = 0.0  # Penalty for wasting available solar power
     ev_shortfall_penalty_sek_per_kwh: float = 50.0  # Soft penalty for missing EV target by ready-by
+    ev_start_penalty_sek: float = 0.0  # Penalty per EV charging start (0 = disabled)
     ramping_cost_sek_per_kw: float = 0.0  # Penalty for power changes
     export_threshold_sek_per_kwh: float = 0.0  # Min spread to export
     grid_import_limit_kw: float | None = None  # Soft constraint

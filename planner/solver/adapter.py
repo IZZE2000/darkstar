@@ -181,6 +181,7 @@ def build_ev_charger_inputs(
                 keep_on_after_target=keep_on_after_target,
                 control_type=control_type,
                 min_power_kw=derive_min_power_kw(ev, control_type, max_power_kw),
+                charging_now=bool(state.get("charging_now", False)),
             )
         )
 
@@ -510,6 +511,9 @@ def config_to_kepler_config(
         ),
         ev_shortfall_penalty_sek_per_kwh=float(
             planner_config.get("kepler", {}).get("ev_shortfall_penalty_sek_per_kwh", 50.0)
+        ),
+        ev_start_penalty_sek=float(
+            planner_config.get("kepler", {}).get("ev_start_penalty_sek", 0.0)
         ),
         export_threshold_sek_per_kwh=get_val("export_threshold_sek_per_kwh", 0.0),
         # Per-device water heater inputs
